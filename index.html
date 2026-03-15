@@ -3,81 +3,290 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My GitHub Test Landing Page</title>
+    <title>Luqman | Journey & Portfolio</title>
+    <!-- Modern Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
     <style>
         :root {
-            --primary-color: #2563eb; /* Modern Blue */
-            --bg-color: #f8fafc;
-            --text-color: #1e293b;
+            /* High-end Dark Mode Palette */
+            --bg-dark: #0f172a; /* Deep Slate */
+            --bg-card: rgba(30, 41, 59, 0.7); /* Translucent Slate Card */
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-brand: #3b82f6; /* Electric Blue */
+            --accent-glow: rgba(59, 130, 246, 0.5);
+            /* Gradient highlights */
+            --gradient-text: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
+        }
+
+        /* Abstract Background Elements */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: #3b82f6;
+            top: -100px;
+            left: -100px;
+        }
+
+        .blob-2 {
+            width: 300px;
+            height: 300px;
+            background: #8b5cf6;
+            bottom: -50px;
+            right: -50px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.1); }
+        }
+
+        /* Layout & Container */
+        .hero-section {
+            width: 100%;
+            max-width: 1200px;
+            padding: 4rem 2rem;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             text-align: center;
+            opacity: 0; /* JS will animate this */
         }
 
-        .container {
-            background: white;
-            padding: 3rem;
-            border-radius: 12px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            max-width: 600px;
-            width: 90%;
-            animation: fadeIn 1s ease-out;
-        }
-
-        h1 {
-            color: var(--primary-color);
+        /* Typography */
+        .greeting {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent-brand);
+            letter-spacing: 2px;
+            text-transform: uppercase;
             margin-bottom: 1rem;
-            font-size: 2.5rem;
-        }
-
-        p {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            color: #475569;
-            margin-bottom: 2rem;
-        }
-
-        .btn {
             display: inline-block;
-            background-color: var(--primary-color);
+        }
+
+        .title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        /* Glassmorphism Cards Container */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: var(--gradient-text);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .card-text {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Interactive Button */
+        .cta-container {
+            margin-top: 4rem;
+        }
+
+        .btn-glowing {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
             color: white;
-            padding: 10px 24px;
-            border-radius: 8px;
+            background: var(--accent-brand);
+            border-radius: 50px;
             text-decoration: none;
-            font-weight: bold;
-            transition: background-color 0.3s ease, transform 0.2s ease;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            overflow: hidden;
+            z-index: 1;
         }
 
-        .btn:hover {
-            background-color: #1d4ed8;
-            transform: translateY(-2px);
+        .btn-glowing::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            z-index: -1;
+            transition: opacity 0.3s ease;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .btn-glowing:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--accent-glow);
         }
+
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>Welcome to My GitHub Test!</h1>
-        <p>This is a simple, modern landing page created to test my GitHub repository and deployment setup.</p>
-        <p>If you are seeing this, the deployment was successful! 🎉</p>
-        <a href="https://github.com" target="_blank" class="btn">Check out my GitHub</a>
-    </div>
+    <!-- Ambient Background Elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
 
+    <main class="hero-section">
+        <span class="greeting animate-item">Hello, World</span>
+        
+        <h1 class="title animate-item">I'm Luqman.</h1>
+        
+        <p class="subtitle animate-item">
+            I build elegant systems, beautiful interfaces, and data-driven dashboards. Welcome to my digital workspace.
+        </p>
+
+        <div class="cards-grid">
+            <div class="glass-card element-card">
+                <div class="card-icon">💻</div>
+                <h3 class="card-title">Development</h3>
+                <p class="card-text">Specializing in crafting robust web applications, modern frontends, and dynamic architectures that scale gracefully.</p>
+            </div>
+            
+            <div class="glass-card element-card">
+                <div class="card-icon">📊</div>
+                <h3 class="card-title">Data Systems</h3>
+                <p class="card-text">Connecting APIs, designing databases, and turning raw spreadsheets into actionable, gorgeous dashboards.</p>
+            </div>
+            
+            <div class="glass-card element-card">
+                <div class="card-icon">🚀</div>
+                <h3 class="card-title">Continuous Growth</h3>
+                <p class="card-text">Currently experimenting with new technologies, automating workflows, and pushing code to GitHub daily.</p>
+            </div>
+        </div>
+
+        <div class="cta-container animate-item">
+            <a href="https://github.com/luqmanlukman19-bit/tesluqman19" target="_blank" class="btn-glowing">
+                View Repository
+            </a>
+        </div>
+    </main>
+
+    <script>
+        // GSAP Animations
+        document.addEventListener("DOMContentLoaded", (event) => {
+            // Unhide the container first
+            gsap.set(".hero-section", { opacity: 1 });
+
+            // Create timeline for coordinated animations
+            const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+            // Animate headers and text
+            tl.fromTo(".animate-item", 
+                { y: 50, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1, stagger: 0.2 }
+            );
+
+            // Animate Cards appearing
+            tl.fromTo(".element-card",
+                { y: 100, opacity: 0, scale: 0.9 },
+                { y: 0, opacity: 1, scale: 1, duration: 0.8, stagger: 0.15 },
+                "-=0.5" // Start slightly before the text finishes
+            );
+            
+            // Add subtle floating hover to the whole hero section
+            gsap.to(".hero-section", {
+                y: -10,
+                duration: 4,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+        });
+    </script>
 </body>
 </html>
